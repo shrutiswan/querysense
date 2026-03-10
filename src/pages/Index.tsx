@@ -172,6 +172,12 @@ const Index = () => {
         {/* Conversation Feed */}
         {!showLanding && (
           <div className="space-y-10 pb-32">
+            <button
+              onClick={() => setConversations([])}
+              className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors font-display"
+            >
+              ← Back to Ask Viz
+            </button>
             {conversations.map((conv, idx) => (
               <motion.div
                 key={conv.id}
