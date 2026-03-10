@@ -197,15 +197,17 @@ const Index = () => {
                     {/* Export button */}
                     <div className="flex justify-end">
                       <button
-                        onClick={() => handleExport(conv)}
+                        onClick={() => handleExport(conv.id)}
                         className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors px-3 py-1.5 rounded-lg border border-border"
                       >
-                        <Download size={13} /> Export
+                        <Download size={13} /> Download as Image
                       </button>
                     </div>
 
                     {/* Charts */}
-                    <DashboardCharts charts={conv.response.charts} />
+                    <div id={`charts-${conv.id}`}>
+                      <DashboardCharts charts={conv.response.charts} />
+                    </div>
 
                     {/* AI Insight */}
                     <motion.div
