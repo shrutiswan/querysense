@@ -43,20 +43,16 @@ const Index = () => {
     }, 2000);
   }, []);
 
-  const handleExport = (conv: Conversation) => {
-    const csvRows = ["Chart,DataPoint,Value"];
-    conv.response.charts.forEach(chart => {
-      chart.data.forEach(d => {
-        csvRows.push(`"${chart.title}","${d.name}",${d.value}`);
-      });
-    });
-    const blob = new Blob([csvRows.join("\n")], { type: "text/csv" });
-    const url = URL.createObjectURL(blob);
+  const handleExport = async (convId: string) => {
+    const el = document.getElementById(`charts-${convId}`);
+    if (!el) return;
+    const html2canvas = (await import("html2canvas")).default;
+    const canvas = await html2canvas(el, { backgroundColor: null, useCORS: true });
+    const url = canvas.toDataURL("image/png");
     const a = document.createElement("a");
     a.href = url;
-    a.download = `insightflow-${conv.id}.csv`;
+    a.download = `insightflow-${convId}.png`;
     a.click();
-    URL.revokeObjectURL(url);
   };
 
   const showLanding = conversations.length === 0 && !loading;
