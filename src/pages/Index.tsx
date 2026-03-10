@@ -72,10 +72,10 @@ const Index = () => {
           <div className="flex items-center gap-1">
             <button
               onClick={() => setUploadOpen(true)}
-              className="p-2 rounded-lg text-muted-foreground hover:text-foreground transition-colors"
-              aria-label="Upload data"
+              className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-display font-medium text-muted-foreground hover:text-foreground border border-border hover:border-primary transition-colors"
             >
-              <UploadIcon size={20} />
+              <UploadIcon size={16} />
+              Upload Files
             </button>
             <ThemeToggle />
             <button
