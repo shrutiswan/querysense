@@ -4,8 +4,6 @@ const EXAMPLES = [
   "Show me monthly sales revenue for Q3 broken down by region",
   "What are the top-performing product categories this year?",
   "Display customer growth trends over the last 12 months",
-  "Compare revenue vs profit margins by department",
-  "Show me the market share breakdown for our products",
 ];
 
 interface ExampleQuestionsProps {
